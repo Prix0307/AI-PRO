@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <form class="card" method="post">
+    <h1>Contact</h1>
+    <label>Name</label><input name="name" required>
+    <label>Email</label><input type="email" name="email" required>
+    <label>Message</label><textarea name="message" required></textarea>
+    <button class="btn" type="submit"><i class="fa-solid fa-envelope"></i> Send</button>
+  </form>
+</section>
+{% endblock %}

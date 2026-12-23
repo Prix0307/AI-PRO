@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container auth-wrap">
+  <form class="auth-card" method="post">
+    <h2>Secure Admin Login</h2>
+    <p class="muted">Demo: admin / admin123</p>
+    <label>Username</label><input name="username" required>
+    <label>Password</label><input type="password" name="password" required>
+    <button class="btn" type="submit"><i class="fa-solid fa-shield-halved"></i> Login</button>
+  </form>
+</section>
+{% endblock %}

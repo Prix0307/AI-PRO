@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <div class="grid two">
+    <div class="card">
+      <h1>{{ complaint.complaint_id }}</h1>
+      <p class="muted">{{ complaint.subject }}</p>
+      <p><b>Status:</b> <span class="badge {{ complaint.status|replace(' ', '.') }}">{{ complaint.status }}</span></p>
+      <p><b>Intent:</b> {{ complaint.intent }} | <b>Sentiment:</b> {{ complaint.sentiment }} | <b>AI Priority:</b> {{ complaint.ai_priority }}</p>
+      <p><b>Suggested solution:</b> {{ complaint.suggested_solution }}</p>
+    </div>
+    <div class="card">
+      <h2>AI Chat Assistant</h2>
+      <p class="muted">Two unresolved AI replies or sensitive language will trigger escalation automatically.</p>
+    </div>
+  </div>
+  <div class="chat-box">
+    {% for chat in chats %}
+      <div class="message {{ chat.sender }}"><b>{{ chat.sender|title }}</b><br>{{ chat.message }}</div>
+    {% endfor %}
+  </div>
+  <form class="card" method="post">
+    <label>Reply to assistant</label>
+    <textarea name="message" required></textarea>
+    <button class="btn" type="submit"><i class="fa-solid fa-robot"></i> Send</button>
+  </form>
+</section>
+{% endblock %}

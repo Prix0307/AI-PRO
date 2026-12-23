@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container hero">
+  <div>
+    <h1>Automated Customer Support Escalation & Resolution Agent</h1>
+    <p>Receive complaints, detect intent and sentiment, generate instant AI responses, and escalate risky cases to human support agents.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('register') }}"><i class="fa-solid fa-user-plus"></i> Start as Customer</a>
+      <a class="btn secondary" href="{{ url_for('admin_login') }}"><i class="fa-solid fa-lock"></i> Admin Login</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="grid">
+      <div class="card"><h3><i class="fa-solid fa-brain"></i> AI Intent</h3><p class="muted">Classifies billing, security, technical, legal, and service requests.</p></div>
+      <div class="card"><h3><i class="fa-solid fa-triangle-exclamation"></i> Escalation</h3><p class="muted">Flags angry, negative, high-risk, or unresolved complaints.</p></div>
+      <div class="card"><h3><i class="fa-solid fa-chart-line"></i> Analytics</h3><p class="muted">Admin charts show status, priority, and category trends.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

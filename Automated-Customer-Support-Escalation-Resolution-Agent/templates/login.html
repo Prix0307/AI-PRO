@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container auth-wrap auth-page">
+  <aside class="auth-visual">
+    <div class="auth-icon"><i class="fa-solid fa-headset"></i></div>
+    <span class="eyebrow">Customer Portal</span>
+    <h1>Welcome back to smarter support.</h1>
+    <p>Track complaints, continue AI-assisted conversations, and get critical issues escalated faster.</p>
+    <div class="auth-points">
+      <span><i class="fa-solid fa-bolt"></i> Instant AI response</span>
+      <span><i class="fa-solid fa-shield-halved"></i> Priority escalation</span>
+      <span><i class="fa-solid fa-clock-rotate-left"></i> Complaint history</span>
+    </div>
+  </aside>
+
+  <form class="auth-card auth-form" method="post">
+    <div class="form-heading">
+      <span class="form-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+      <div>
+        <h2>Customer Login</h2>
+        <p class="muted">Use your account to view status and chat updates.</p>
+      </div>
+    </div>
+    <label>Email</label>
+    <div class="input-shell"><i class="fa-solid fa-envelope"></i><input type="email" name="email" placeholder="aarav@example.com" required></div>
+    <label>Password</label>
+    <div class="input-shell"><i class="fa-solid fa-lock"></i><input type="password" name="password" placeholder="Enter password" required></div>
+    <button class="btn auth-submit" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+    <p class="auth-note">Demo account: <b>aarav@example.com</b> / <b>customer123</b></p>
+    <p class="auth-switch">New customer? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </form>
+</section>
+{% endblock %}

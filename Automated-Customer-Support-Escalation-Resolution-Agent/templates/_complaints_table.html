@@ -1,0 +1,21 @@
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Sentiment</th><th>Updated</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for c in complaints %}
+      <tr>
+        <td>{{ c.complaint_id }}</td>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.category }}</td>
+        <td><span class="badge {{ c.ai_priority }}">{{ c.ai_priority }}</span></td>
+        <td><span class="badge {{ c.status|replace(' ', '.') }}">{{ c.status }}</span></td>
+        <td>{{ c.sentiment }}</td>
+        <td>{{ c.updated_at[:19].replace('T',' ') }}</td>
+        <td><a class="btn secondary" href="{{ url_for('ai_chat', complaint_id=c.id) }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">No complaints found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

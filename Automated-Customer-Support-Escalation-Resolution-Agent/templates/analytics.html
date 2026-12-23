@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <h1>Analytics Dashboard</h1>
+  <div class="stats">
+    <div class="stat"><span>Total</span><strong>{{ data.totals.total or 0 }}</strong></div>
+    <div class="stat"><span>Escalated</span><strong>{{ data.totals.escalated or 0 }}</strong></div>
+    <div class="stat"><span>Closed</span><strong>{{ data.totals.closed or 0 }}</strong></div>
+    <div class="stat"><span>Open Rate</span><strong>{{ (100 - ((data.totals.closed or 0) * 100 / (data.totals.total or 1)))|round|int }}%</strong></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Status</h3><canvas id="statusChart"></canvas></div>
+    <div class="card"><h3>Priority</h3><canvas id="priorityChart"></canvas></div>
+    <div class="card"><h3>Category</h3><canvas id="categoryChart"></canvas></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const statusRows = {{ data.status|map(attribute='label')|list|tojson }}.map((label, i) => ({label, value: {{ data.status|map(attribute='value')|list|tojson }}[i]}));
+const priorityRows = {{ data.priority|map(attribute='label')|list|tojson }}.map((label, i) => ({label, value: {{ data.priority|map(attribute='value')|list|tojson }}[i]}));
+const categoryRows = {{ data.category|map(attribute='label')|list|tojson }}.map((label, i) => ({label, value: {{ data.category|map(attribute='value')|list|tojson }}[i]}));
+function makeChart(id, rows, type='doughnut') {
+  new Chart(document.getElementById(id), {type, data:{labels:chartLabels(rows), datasets:[{data:chartValues(rows), backgroundColor:['#2563eb','#f59e0b','#dc2626','#16a34a','#7c3aed']}]}, options:{responsive:true}});
+}
+makeChart('statusChart', statusRows);
+makeChart('priorityChart', priorityRows);
+makeChart('categoryChart', categoryRows, 'bar');
+</script>
+{% endblock %}

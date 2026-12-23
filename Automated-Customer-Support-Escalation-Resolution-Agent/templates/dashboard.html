@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <div class="actions" style="justify-content:space-between">
+    <div><h1>Customer Dashboard</h1><p class="muted">Welcome, {{ session.user_name }}. Track every complaint in one place.</p></div>
+    <a class="btn" href="{{ url_for('complaint_form') }}"><i class="fa-solid fa-plus"></i> New Complaint</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>Total</span><strong>{{ complaints|length }}</strong></div>
+    <div class="stat"><span>Escalated</span><strong>{{ complaints|selectattr('status','equalto','Escalated')|list|length }}</strong></div>
+    <div class="stat"><span>Open</span><strong>{{ complaints|selectattr('status','equalto','Open')|list|length }}</strong></div>
+    <div class="stat"><span>Closed</span><strong>{{ complaints|selectattr('status','equalto','Closed')|list|length }}</strong></div>
+  </div>
+  {% include "_complaints_table.html" %}
+</section>
+{% endblock %}

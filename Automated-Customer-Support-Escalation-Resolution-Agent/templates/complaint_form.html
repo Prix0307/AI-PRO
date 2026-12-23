@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <form class="card" method="post">
+    <h1>Submit Complaint</h1>
+    <div class="grid two">
+      <div><label>Category</label><select name="category"><option>Billing</option><option>Technical</option><option>Account</option><option>Security</option><option>Delivery</option><option>General</option></select></div>
+      <div><label>Complaint Priority</label><select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+    </div>
+    <label>Subject</label><input name="subject" maxlength="120" required>
+    <label>Description</label><textarea name="description" required placeholder="Describe the issue, order ID, transaction ID, and desired resolution."></textarea>
+    <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Analyze & Submit</button>
+  </form>
+</section>
+{% endblock %}
